@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>careallhospital.com </title> 
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 1;
+      background: hwb(0 9% 91%);
+      color: black;
+    }
+    header, nav, footer {
+      background: #0c0c0e;
+      color: white;
+      padding: 12px 20px;
+    }
+    nav {
+      background: hwb(48 19% 73%);
+  border-radius:40px;
+    padding: 10px 20px;}
+    nav a {
+      color: black;
+      margin-right: 16px;
+      text-decoration: none;
+    }
+    .layout {
+      display: flex;
+      gap: 16px;
+      padding: 0;
+      
+    }
+    .social-media {display:flex;
+                  justify-content: flex-end;
+                 align-items: center;
+                 gap: 2px; 
+                  padding: 12px 16px;}
+    .circle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;        /* Makes the square a perfect circle */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 20px;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    /*SEARCH BOX*/
+    .search-box {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+  width: 100%;
+  margin: 12px auto;
+}
+
+.search-box input[type="search"] {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  font-size: 16px;
+  outline: none;
+}
+
+.search-box input[type="search"]:focus {
+  border-color: #1877F2;
+}
+
+.search-box button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #1877F2;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+    .fb {background-color: #1877F2}
+    .yt {background-color: #cc0000}
+    .tk {background-color: black}
+    .ig {background-color: pink}
+    .tg {background-color: #24A1DE}
+    main {
+      flex: 3;
+      background: white;
+      padding: 16px;
+      border-radius: 0;
+      color: black;
+  }
+    aside {
+      flex: 1;
+      background: #e0e7ff;
+      padding: 16px;
+      border-radius: 6px;
+      color:black
+    }
+    footer {
+      text-align: center;
+      font-size: 14px;
+   border-radius:16px }
+    @media (max-width: 700px) {
+      .layout { flex-direction: column; }
+    }
+    button {background: hwb(48 7% 23%);
+           border-radius: 10px;
+           color: lab(0% 0 0);
+           ;}
+    .img1 {width: 100px;
+         height:100px;
+        max-width: 400px;
+        object-fit: contain;
+        border-radius: 50%;}
+    .img2 {width: 100%;
+         height:400px;
+        max-width: 400px;
+        object-fit: cover;
+        border-radius: 0;
+        }
+    .img3 {width: 100%;
+         height:420px;
+        max-width: 400px;
+        object-fit: cover;
+        border-radius: 0;
+          }
+  
+  </style>
+  
+</head>
+
+<body>
+<header>
+  <header class="site-header">
+  <h1><b>Care All Hospital</b></h1>
+    <img class="img1" src="care.jpg">
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    justify-content: flex-end; /* Use flex-start for left, or center */
+    align-items: center;
+    padding: 12px 5px;
+  }
+
+  .site-header h1 {
+    margin: 0;
+  }
+</style>
+
+</header>
+  
+
+
+    
+    
+  
+<form class="search-box" action="#" method="get" role="search">
+  <label for="site-search" class="sr-only">Search clinic services</label>
+  <input
+    type="search"
+    id="site-search"
+    name="q"
+    placeholder="Search services or topics..."
+    aria-label="Search clinic services"
+  >
+  <button type="submit" aria-label="Submit search">Search</button>
+</form>
+
+  <div class="layout">
+    <main id="overview">
+      <h2>Our Services</h2>
+      <h3><b>NeuroSurgery</b></h3>
+      <p>We offer specialized neurology consultations, diagnostic evaluations, and ongoing treatment for conditions affecting the brain, spine, and nervous system, alongside trusted general medical care for patients in Hossana and the surrounding community..</p>
+    <img class="img2"
+  src="neuro.jpg"
+  alt="Quality Health For All"> 
+      <h3><b>Orthopedic Surgery</b></h3>
+    <p>We provide specialized orthopedic care for bones, joints, muscles, and the spine, including fracture management, knee and hip joint replacement, back pain management, joint pain and arthritis care, musculoskeletal tumor management, extremity mass management, and care for musculoskeletal congenital disorders.</p>
+    <img class="img3"
+  src="ortho.jpg"
+  alt="Quality Health For All"> 
+    </main>
+
+    <aside id="checklist">
+      <h3>Quick Tip</h3>
+      <p>Use @media rules so side-by-side panels stack cleanly on narrow phone screens.</p>
+    </aside>
+  </div>
+
+  <footer id="contact">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<nav class="social-media">
+  <a href="https://www.facebook.com/profile.php?id=61583908005609" class="circle-btn fb">
+    <i class="fa-brands fa-facebook-f"></i>
+  <a href="https://youtube.com" class="circle-btn yt">
+    <i class="fa-brands fa-youtube"></i>
+  <a href="https://tiktom.com" class="circle-btn tk">
+    <i class="fa-brands fa-tiktok"></i>
+  <a href="https://instagram.com" class="circle-btn ig">
+    <i class="fa-brands fa-instagram"></i>
+  <a href="https://telegram.com" class="circle-btn tg">
+    <i class="fa-brands fa-telegram"></i></a></nav>
+
+    
+  </footer>
+
+</body>
+</html>
+
+
