@@ -11,6 +11,7 @@
       margin: 0;
       background: hwb(0 91% 8%);
       color: black;
+      padding: 0px 0px;
     }
     header, nav, footer {
       background: white;
@@ -58,6 +59,7 @@
   max-width: 420px;
   width: 100%;
   margin: 12px auto;
+  
 }
 
 .search-box input[type="search"] {
@@ -102,7 +104,7 @@
     main {
       flex: 3;
       background: white;
-      padding: 16px;
+      padding: 10px;
       border-radius: 0;
       color: black;
   }
@@ -116,8 +118,8 @@
     }
     /* CSS MAIN IMAGES....... */
     .img1 {display:flex;
-           width: 100px;
-         height:auto;
+           width: 50px;
+         height:50px;
         max-width: 400px;
         object-fit: cover;
         border-radius: 50%;}
@@ -160,9 +162,11 @@
         top: 0;
         z-index: 1000;
         flex-wrap: wrap;
+        gap: 30px;
+        row-gap: 2px;
     justify-content: flex-end; /* Use flex-start for left, or center */
     align-items: center;
-    padding: 12px 5px;
+    padding: 2px 5px;
   }
 
   .site-header h1 {
@@ -173,7 +177,7 @@
   position: relative;
   width: 100%;
   margin-top: 12px;
-  aspect-ratio: 5/4;
+  aspect-ratio: 5/6.5;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -188,6 +192,7 @@
   opacity: 0;
   transition: opacity 0.8s ease-in-out;
   display: block;
+
 }
     .slide-track-box {
   position: relative;
@@ -204,7 +209,7 @@
   inset: 0;
   width: 100%;
   height: 100% !important;
-  object-fit: contain;
+  object-fit: cover;
   transform: translateX(100%);
   transition: transform 0.65s ease-in-out;
   display: block;
@@ -225,6 +230,7 @@
 .fade-slider img.active {
 
   opacity: 1;
+
 }
     /* CSS POP P.... */
     .reveal-up {
@@ -238,6 +244,103 @@
   opacity: 1;
   transform: translateY(0);
 }
+    /* CSS HEADER IMG SLIDING... */
+    .hero-slider {
+  position: relative;
+  width: 100%;
+  height: 360px; /* adjust for mobile/desktop */
+  overflow: hidden;
+  background: #102a43;
+}
+
+.hero-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateX(100%);
+  transition: transform 0.7s ease-in-out;
+}
+
+.hero-slide.active {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.hero-slide.exit-left {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+/* Dark tint so white/light overlay text stays readable */
+.hero-slides::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 90%;
+  max-width: 600px;
+  padding: 20px 16px;
+  text-align: center;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.55);
+  border-radius: 10px;
+}
+
+
+.hero-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #1e3a5f;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hero-dot.active {
+  background: #ffffff;
+  transform: scale(1.2);
+}
+
 
 
     
@@ -262,9 +365,24 @@
     aria-label="Search clinic services"
   >
   <button type="submit" aria-label="Submit search">Search</button>
-  </form>
-</header>
+  </form> 
+  
 
+</header>
+<section class="hero-slider" aria-label="Care All Hospital highlights">
+  <div class="hero-slides">
+    <img class="hero-slide active" src="kegono.jpg" alt="Care All Hospital">
+    <img class="hero-slide" src="unity.jpg" alt="Specialist Care in Hossana">
+  </div>
+
+  <div class="hero-overlay">
+    <h2>Welcome to Care All Hospital</h2>
+    <p>Quality healthcare and trusted medical services in Hossana.</p>
+    <a href="#services" class="hero-btn">Explore Services</a>
+  </div>
+
+  <div class="hero-dots" id="heroDots"></div>
+</section>
     
     
   
@@ -276,9 +394,13 @@
       <div class="service-item">
       <h3><b>NeuroSurgery</b></h3>
       <p class= "reveal-up">We offer specialized neurology consultations, diagnostic evaluations, and ongoing treatment for conditions affecting the brain, spine, and nervous system, alongside trusted general medical care for patients in Hossana and the surrounding community..</p>
-    <img class="img2"
+    <div class="fade-slider">
+        <img class="img2 active"
   src="neuro.jpg"
-  alt="Quality Health For All"> </div>
+  alt="Quality Health For All">
+    <img class="img2"
+  src="kaleb.jpg"
+  alt="Quality Health For All"></div> </div>
       <div class="service-item">
       <h3><b>Orthopedic Surgery</b></h3>
     <p class= "reveal-up">We provide specialized orthopedic care for bones, joints, muscles, and the spine, including fracture management, knee and hip joint replacement, back pain management, joint pain and arthritis care, musculoskeletal tumor management, extremity mass management, and care for musculoskeletal congenital disorders.</p>
@@ -388,7 +510,7 @@
       slides[index].classList.remove('active');
       index = (index + 1) % slides.length;
       slides[index].classList.add('active');
-    }, 2000); // changes every 2 seconds
+    }, 3000); // changes every 2 seconds
   });
 </script>
     <!--JS POP P.....-->
@@ -408,7 +530,7 @@
 
   revealItems.forEach(item => observer.observe(item));
 </script>
-    
+    <!--JS SLIDING IMG-->
 <script>
   document.querySelectorAll('.slide-track-box').forEach(box => {
     const slides = box.querySelectorAll('img');
@@ -439,8 +561,59 @@
       current.style.transform = '';
 
       index = nextIndex;
-    }, 2000);
+    }, 3000);
   });
+</script>
+    <!--JS HEADER IMG SLIDING...-->
+<script>
+  (function () {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dotsWrap = document.getElementById('heroDots');
+    if (slides.length <= 1) return;
+
+    let currentIndex = 0;
+    const dots = [];
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
+    });
+
+    function goToSlide(nextIndex) {
+      if (nextIndex === currentIndex) return;
+
+      const current = slides[currentIndex];
+      const next = slides[nextIndex];
+
+      next.style.transition = 'none';
+      next.classList.remove('exit-left', 'active');
+      next.style.transform = 'translateX(100%)';
+
+      void next.offsetWidth;
+
+      next.style.transition = '';
+      next.style.transform = '';
+      next.classList.add('active');
+
+      current.classList.remove('active');
+      current.classList.add('exit-left');
+      current.style.transform = '';
+
+      dots[currentIndex].classList.remove('active');
+      dots[nextIndex].classList.add('active');
+
+      currentIndex = nextIndex;
+    }
+
+    setInterval(() => {
+      goToSlide((currentIndex + 1) % slides.length);
+    }, 3000);
+  })();
 </script>
 
 
