@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: sans-serif;
-      margin: 1;
+      margin: 0;
       background: hwb(0 9% 91%);
       color: black;
     }
@@ -120,24 +120,32 @@
            border-radius: 10px;
            color: lab(0% 0 0);
            ;}
-    .img1 {width: 100px;
-         height:100px;
+    .img1 {display:block;
+           width: 100px;
+         height:auto;
         max-width: 400px;
-        object-fit: contain;
+        object-fit: cover;
         border-radius: 50%;}
-    .img2 {width: 100%;
-         height:400px;
-        max-width: 400px;
+    .img2 {display:block;
+      width: 100%;
+         height:auto;
+        max-width: 100%;
         object-fit: cover;
-        border-radius: 0;
+        border-radius: 8px;
         }
-    .img3 {width: 100%;
-         height:420px;
-        max-width: 400px;
+    .img3 {display:block;
+           width: 100%;
+         height:auto;
+        max-width: 100%;
         object-fit: cover;
-        border-radius: 0;
+        border-radius: 8px;
           }
-  
+     .img4 {width: 100%;
+         height:auto;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+           }
   </style>
   
 </head>
@@ -194,12 +202,16 @@
     <img class="img3"
   src="ortho.jpg"
   alt="Quality Health For All"> 
+      <h3><b>ENT And OPHTHALMOLOGY</b></h3>
+   <p>We offer ear, nose, and throat care along with eye surgery services, including evaluation and treatment for ear, sinus, and throat conditions, hearing and voice concerns, cataract and eye surgery, and vision care for patients in Hossana and the surrounding community.</p>
+   <img class="img4"
+  src="ophtha.jpg"
+  alt="Quality Health For All"> 
+    
+    
     </main>
 
-    <aside id="checklist">
-      <h3>Quick Tip</h3>
-      <p>Use @media rules so side-by-side panels stack cleanly on narrow phone screens.</p>
-    </aside>
+    
   </div>
 
   <footer id="contact">
