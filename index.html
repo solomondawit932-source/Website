@@ -4,16 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1.0">
   <title>www.careallhospital.com </title> 
+  <!--CSS START.......-->
   <style>
     body {
       font-family: sans-serif;
       margin: 0;
-      background: hwb(0 9% 91%);
+      background: hwb(0 91% 8%);
       color: black;
     }
     header, nav, footer {
-      background: #0c0c0e;
-      color: white;
+      background: white;
+      color: black;
       padding: 12px 20px;
     }
     nav {
@@ -31,11 +32,13 @@
       padding: 0;
       
     }
+  
     .social-media {display:flex;
                   justify-content: flex-end;
                  align-items: center;
                  gap: 2px; 
                   padding: 12px 16px;}
+    /* CSS SOCIAL MEDIA BTN... */
     .circle-btn {
   width: 48px;
   height: 48px;
@@ -48,7 +51,7 @@
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    /*SEARCH BOX*/
+    /* CSS SEARCH BOX........ */
     .search-box {
   display: flex;
   gap: 8px;
@@ -89,12 +92,13 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
 }
-
+/* CSS SOCIAL MEDIA ICONS......... */
     .fb {background-color: #1877F2}
     .yt {background-color: #cc0000}
     .tk {background-color: black}
     .ig {background-color: pink}
     .tg {background-color: #24A1DE}
+    /*CSS MAIN...........*/
     main {
       flex: 3;
       background: white;
@@ -102,13 +106,7 @@
       border-radius: 0;
       color: black;
   }
-    aside {
-      flex: 1;
-      background: #e0e7ff;
-      padding: 16px;
-      border-radius: 6px;
-      color:black
-    }
+ 
     footer {
       text-align: center;
       font-size: 14px;
@@ -116,11 +114,8 @@
     @media (max-width: 700px) {
       .layout { flex-direction: column; }
     }
-    button {background: hwb(48 7% 23%);
-           border-radius: 10px;
-           color: lab(0% 0 0);
-           ;}
-    .img1 {display:block;
+    /* CSS MAIN IMAGES....... */
+    .img1 {display:flex;
            width: 100px;
          height:auto;
         max-width: 400px;
@@ -146,20 +141,25 @@
         object-fit: cover;
         border-radius: 8px;
            }
-  </style>
-  
-</head>
-
-<body>
-<header>
-  <header class="site-header">
-  <h1><b>Care All Hospital</b></h1>
-    <img class="img1" src="care.jpg">
-</header>
-
-<style>
-  .site-header {
+    .imguro {width: 100%;
+         height:auto;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+          }
+    .imgradio {width: 100%;
+         height:auto;
+        max-width: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+            }
+    /* CSS STICKY HEADER AND SEARCH BAR....... */
+      .site-header {
     display: flex;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        flex-wrap: wrap;
     justify-content: flex-end; /* Use flex-start for left, or center */
     align-items: center;
     padding: 12px 5px;
@@ -168,16 +168,91 @@
   .site-header h1 {
     margin: 0;
   }
-</style>
+/* CSS FADE SLIDER..... */
+.fade-slider {
+  position: relative;
+  width: 100%;
+  margin-top: 12px;
+  aspect-ratio: 5/4;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-</header>
-  
+.fade-slider img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  object-fit: contain;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+  display: block;
+}
+    .slide-track-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-top: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.slide-track-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  object-fit: contain;
+  transform: translateX(100%);
+  transition: transform 0.65s ease-in-out;
+  display: block;
+}
+
+.slide-track-box img.active {
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.slide-track-box img.exit-left {
+  transform: translateX(-100%);
+  z-index: 1;
+}
+
+
+/* First/active image holds the container height responsively */
+.fade-slider img.active {
+
+  opacity: 1;
+}
+    /* CSS POP P.... */
+    .reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  will-change: opacity, transform;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
 
     
-    
+  </style>
   
-<form class="search-box" action="#" method="get" role="search">
+</head>
+  
+  <!--BODY START.....-->
+
+<body>
+
+<header class="site-header">
+  <h1><b>Care All Hospital</b></h1>
+    <img class="img1" src="care.jpg">
+  <form class="search-box" action="#" method="get" role="search">
   <label for="site-search" class="sr-only">Search clinic services</label>
   <input
     type="search"
@@ -187,26 +262,58 @@
     aria-label="Search clinic services"
   >
   <button type="submit" aria-label="Submit search">Search</button>
-</form>
+  </form>
+</header>
+
+    
+    
+  
+<!--MAIN P AND IMG.......-->
 
   <div class="layout">
     <main id="overview">
       <h2>Our Services</h2>
+      <div class="service-item">
       <h3><b>NeuroSurgery</b></h3>
-      <p>We offer specialized neurology consultations, diagnostic evaluations, and ongoing treatment for conditions affecting the brain, spine, and nervous system, alongside trusted general medical care for patients in Hossana and the surrounding community..</p>
+      <p class= "reveal-up">We offer specialized neurology consultations, diagnostic evaluations, and ongoing treatment for conditions affecting the brain, spine, and nervous system, alongside trusted general medical care for patients in Hossana and the surrounding community..</p>
     <img class="img2"
   src="neuro.jpg"
-  alt="Quality Health For All"> 
+  alt="Quality Health For All"> </div>
+      <div class="service-item">
       <h3><b>Orthopedic Surgery</b></h3>
-    <p>We provide specialized orthopedic care for bones, joints, muscles, and the spine, including fracture management, knee and hip joint replacement, back pain management, joint pain and arthritis care, musculoskeletal tumor management, extremity mass management, and care for musculoskeletal congenital disorders.</p>
+    <p class= "reveal-up">We provide specialized orthopedic care for bones, joints, muscles, and the spine, including fracture management, knee and hip joint replacement, back pain management, joint pain and arthritis care, musculoskeletal tumor management, extremity mass management, and care for musculoskeletal congenital disorders.</p>
     <img class="img3"
   src="ortho.jpg"
-  alt="Quality Health For All"> 
+  alt="Quality Health For All"> </div>
+      <div class="service-item">
       <h3><b>ENT And OPHTHALMOLOGY</b></h3>
-   <p>We offer ear, nose, and throat care along with eye surgery services, including evaluation and treatment for ear, sinus, and throat conditions, hearing and voice concerns, cataract and eye surgery, and vision care for patients in Hossana and the surrounding community.</p>
+   <p class= "reveal-up">We offer ear, nose, and throat care along with eye surgery services, including evaluation and treatment for ear, sinus, and throat conditions, hearing and voice concerns, cataract and eye surgery, and vision care for patients in Hossana and the surrounding community.</p>
    <img class="img4"
   src="ophtha.jpg"
+  alt="Quality Health For All"> </div>
+      <div class="service-item">
+      <h3><b>Urology Surgery</b></h3>
+<p class= "reveal-up">
+  We provide specialized urology consultations, diagnostic evaluations, and surgical care for conditions affecting the urinary tract, kidneys, bladder, prostate, and male reproductive system for patients in Hossana and the surrounding community.
+</p>
+        <div class="slide-track-box">
+<img class="imguro active"
+  src="uro.jpg"
   alt="Quality Health For All"> 
+        <img class="imguro"
+  src="melat.jpg"
+  alt="Quality Health For All"></div>
+      <div class="service-item">
+      <h3><b>Radiology</b></h3>
+   <p class= "reveal-up">We provide accurate, timely medical imaging and diagnostic evaluations—including ultrasound, X-ray, and advanced imaging services—to support early detection and precise treatment for patients in Hossana and the surrounding community.
+</p> <div class="fade-slider">
+   <img class="imgradio active"
+  src="radio.jpg"
+  alt="Quality Health For All">
+      <img class="imgradio"
+  src="us.jpg"
+  alt="Quality Health For All"></div>
+      </div>
     
    <p><b>Being Developed by Solomon(c2) and Abdi(c2)</b></p> 
     </main>
@@ -215,6 +322,7 @@
   </div>
 
   <footer id="contact">
+    <!--SOCIAL MEDIA ICONS.....-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <nav class="social-media">
   <a href="https://www.facebook.com/profile.php?id=61583908005609" class="circle-btn fb">
@@ -230,6 +338,112 @@
 
     
   </footer>
+    <!--JS SEARCH LINKAGE...........-->
+    <script>
+  const searchForm = document.querySelector('.search-box');
+  const searchInput = document.getElementById('site-search');
+  const serviceItems = document.querySelectorAll('.service-item');
+
+  function normalizeText(str) {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ') // ignores commas, slashes, hyphens, periods
+      .replace(/\s+/g, ' ')         // collapses multiple spaces into one
+      .trim();
+  }
+
+  function searchServices(event) {
+    if (event) event.preventDefault();
+    const query = normalizeText(searchInput.value);
+    let firstMatch = null;
+
+    serviceItems.forEach(item => {
+      const text = normalizeText(item.textContent);
+      if (!query || text.includes(query)) {
+        item.style.display = 'block';
+        if (!firstMatch && query) {
+          firstMatch = item;
+        }
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    if (firstMatch) {
+      firstMatch.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  searchForm.addEventListener('submit', searchServices);
+  searchInput.addEventListener('input', () => searchServices());
+</script>
+<!--JS PHOTO FADE SLIDER.........-->
+<script>
+  document.querySelectorAll('.fade-slider').forEach(slider => {
+    const slides = slider.querySelectorAll('img');
+    if (slides.length <= 1) return;
+    let index = 0;
+
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 2000); // changes every 2 seconds
+  });
+</script>
+    <!--JS POP P.....-->
+    <script>
+  const revealItems = document.querySelectorAll('.reveal-up');
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target); // animates once so it stays visible
+      }
+    });
+  }, {
+    threshold: 0.12 // triggers when ~12% of the paragraph is visible
+  });
+
+  revealItems.forEach(item => observer.observe(item));
+</script>
+    
+<script>
+  document.querySelectorAll('.slide-track-box').forEach(box => {
+    const slides = box.querySelectorAll('img');
+    if (slides.length <= 1) return;
+    let index = 0;
+
+    setInterval(() => {
+      const current = slides[index];
+      const nextIndex = (index + 1) % slides.length;
+      const next = slides[nextIndex];
+
+      // Prepare next image on the right without animating it there
+      next.style.transition = 'none';
+      next.classList.remove('exit-left');
+      next.classList.remove('active');
+      next.style.transform = 'translateX(100%)';
+
+      // Force browser reflow so the starting position applies immediately
+      void next.offsetWidth;
+
+      // Re-enable smooth slide and animate both
+      next.style.transition = '';
+      next.style.transform = '';
+      next.classList.add('active');
+
+      current.classList.remove('active');
+      current.classList.add('exit-left');
+      current.style.transform = '';
+
+      index = nextIndex;
+    }, 2000);
+  });
+</script>
+
+
 
 </body>
 </html>
